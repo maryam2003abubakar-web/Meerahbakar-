@@ -1,0 +1,225 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #b7b7b7;
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: purple;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    margin-bottom: 5px;
+
+    color: purple;
+
+    letter-spacing: 1px;
+    word-break: break-word;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: purple;
+
+    margin-bottom: 20px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.info-box {
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 10px 22px;
+
+    min-width: 100px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.info-box span {
+    display: block;
+
+    font-size: 0.8rem;
+
+    margin-bottom: 4px;
+}
+
+.info-box strong {
+    font-size: 1.3rem;
+}
+
+.puzzle {
+    width: min(90vw, 420px);
+    height: min(90vw, 420px);
+
+    margin: 0 auto 25px;
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 8px;
+
+    background: #8e8e8e;
+
+    padding: 8px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tile {
+    border: none;
+
+    border-radius: 10px;
+
+    background: white;
+
+    color: purple;
+
+    font-size: clamp(1.5rem, 7vw, 2.5rem);
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+.tile:hover {
+    transform: scale(0.96);
+}
+
+.tile:active,
+.tile.selected {
+
+    transform: scale(0.94);
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px #d9b3ff,
+        0 0 30px #a855f7;
+}
+
+.empty {
+    background: transparent;
+
+    box-shadow: none;
+
+    cursor: default;
+}
+
+.empty:hover {
+    transform: none;
+}
+
+.shuffle-btn {
+    border: none;
+
+    background: white;
+
+    color: purple;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+
+    padding: 13px 25px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.18);
+
+    transition: 0.2s ease;
+}
+
+.shuffle-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 10px #ffffff,
+        0 0 20px #c084fc;
+}
+
+.shuffle-btn:active {
+    transform: scale(0.96);
+}
+
+.message {
+    min-height: 25px;
+
+    margin-top: 15px;
+
+    font-size: 1rem;
+
+    font-weight: bold;
+}
+
+@media (max-width: 450px) {
+
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .puzzle {
+        gap: 5px;
+
+        padding: 5px;
+
+        border-radius: 12px;
+    }
+
+    .tile {
+        border-radius: 7px;
+    }
+
+    .game-info {
+        gap: 8px;
+    }
+
+    .info-box {
+        padding: 8px 15px;
+    }
+}
